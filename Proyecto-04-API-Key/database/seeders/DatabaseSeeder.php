@@ -93,5 +93,26 @@ class DatabaseSeeder extends Seeder
             ['estudiante_id' => $estudiantes[2]->id, 'materia_id' => $materias[2]->id, 'periodo' => '2026-III'],
             ['fecha_matricula' => '2026-09-07']
         );
+
+        $demoKey1 = env('DEMO_API_KEY_1') ?: 'ak_demo_portal_becas_2026_utn_segura_01';
+        $demoKey2 = env('DEMO_API_KEY_2') ?: 'ak_demo_app_externa_2026_utn_segura_02';
+
+        \App\Models\ApiClient::updateOrCreate(
+            ['nombre' => 'Portal Externo de Becas'],
+            [
+                'key_prefix' => substr($demoKey1, 0, 10) . '...',
+                'key_hash' => hash('sha256', $demoKey1),
+                'estado' => 'activa',
+            ]
+        );
+
+        \App\Models\ApiClient::updateOrCreate(
+            ['nombre' => 'Sistema Financiero Institucional'],
+            [
+                'key_prefix' => substr($demoKey2, 0, 10) . '...',
+                'key_hash' => hash('sha256', $demoKey2),
+                'estado' => 'activa',
+            ]
+        );
     }
 }
