@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Proyecto 01 - Laravel Sanctum (API Academica)",
+    "description": "Colección de pruebas para autenticación mediante tokens personales con Laravel Sanctum (importable en Postman y Bruno). Usa variables de entorno sin secretos reales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8001" },
+    { "key": "user_email", "value": "ana.morales@institucion.edu.cr" },
+    { "key": "user_password", "value": "" },
+    { "key": "sanctum_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticacion",
+      "item": [
+        {
+          "name": "1.1 Login credenciales correctas (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\",\n  \"device_name\": \"dispositivo-1\"\n}"
+            },
+            "url": "{{base_url}}/api/login"
+          }
+        },
+        {
+          "name": "1.2 Login contrasena incorrecta (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"clave_invalida\"\n}"
+            },
+            "url": "{{base_url}}/api/login"
+          }
+        },
+        {
+          "name": "1.3 Consultar /me con token valido (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+            ],
+            "url": "{{base_url}}/api/me"
+          }
+        },
+        {
+          "name": "1.4 Cerrar sesion / revocar token actual (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+            ],
+            "url": "{{base_url}}/api/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Recursos Academicos y Casos Fallidos",
+      "item": [
+        {
+          "name": "2.1 Consultar /estudiantes con token valido (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+            ],
+            "url": "{{base_url}}/api/estudiantes"
+          }
+        },
+        {
+          "name": "2.2 Consultar /materias con token valido (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+            ],
+            "url": "{{base_url}}/api/materias"
+          }
+        },
+        {
+          "name": "2.3 Consultar /estudiantes sin token (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/estudiantes"
+          }
+        },
+        {
+          "name": "2.4 Consultar /estudiantes con token invalido (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer token_falso_invalido" }
+            ],
+            "url": "{{base_url}}/api/estudiantes"
+          }
+        }
+      ]
+    }
+  ]
+}
