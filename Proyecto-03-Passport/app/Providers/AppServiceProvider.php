@@ -3,12 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Passport;
 
 /**
- * Proveedor principal de servicios (Plantilla Base - Proyecto Passport).
- *
- * PENDIENTE EN COMMIT DE SEBASTIÁN BENAVIDES:
- * Definir los Scopes OAuth 2.0 con Passport::tokensCan([...]) según la Diapositiva 21.
+ * Configuración del servidor OAuth 2.0 y definición de Scopes (Proyecto 3).
  */
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +17,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        Passport::tokensCan([
+            'estudiantes:read' => 'Consultar listado y detalle de estudiantes',
+            'estudiantes:create' => 'Registrar nuevos estudiantes',
+            'materias:read' => 'Consultar catálogo de materias',
+            'matriculas:read' => 'Consultar listado de matrículas',
+        ]);
     }
 }

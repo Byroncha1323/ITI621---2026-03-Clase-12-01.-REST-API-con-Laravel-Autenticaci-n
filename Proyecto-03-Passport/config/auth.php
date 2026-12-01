@@ -42,7 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        // PENDIENTE (Sebastián Benavides): Configurar el guard 'api' con driver 'passport' (Diapositiva 20)
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
     ],
 
     /*
