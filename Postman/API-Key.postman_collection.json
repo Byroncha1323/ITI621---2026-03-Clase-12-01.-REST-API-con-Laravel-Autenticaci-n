@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Proyecto 04 - API Key (API Academica)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8004" },
+    { "key": "api_key", "value": "" },
+    { "key": "secondary_api_key", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Gestion y Uso de API Key",
+      "item": [
+        {
+          "name": "1.1 Ruta publica /status sin API Key (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/api/status"
+          }
+        },
+        {
+          "name": "1.2 Registrar nueva aplicacion y emitir API Key (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Sistema Integrador Externo\"\n}" },
+            "url": "{{base_url}}/api/login"
+          }
+        },
+        {
+          "name": "1.3 Consultar /me con X-API-Key valida (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{api_key}}" }
+            ],
+            "url": "{{base_url}}/api/me"
+          }
+        },
+        {
+          "name": "1.4 Consumir /materias con X-API-Key valida (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{api_key}}" }
+            ],
+            "url": "{{base_url}}/api/materias"
+          }
+        },
+        {
+          "name": "1.5 Desactivar API Key /logout (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{api_key}}" }
+            ],
+            "url": "{{base_url}}/api/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Casos de Rechazo",
+      "item": [
+        {
+          "name": "2.1 Consumir /materias sin encabezado X-API-Key (401)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/api/materias"
+          }
+        },
+        {
+          "name": "2.2 Consumir /materias con API Key incorrecta (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-API-Key", "value": "ak_clave_inexistente" }
+            ],
+            "url": "{{base_url}}/api/materias"
+          }
+        }
+      ]
+    }
+  ]
+}
