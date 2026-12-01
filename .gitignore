@@ -13,3 +13,15 @@
 **/database/*.sqlite-journal
 .DS_Store
 Thumbs.db
+
+# Credenciales, certificados y reportes temporales del laboratorio
+.local/
+Bruno/**/environments/Local.bru
+Entrega.zip
+**/__pycache__/
+*.py[cod]
+
+# Metadatos privados del entorno de trabajo
+.agents/
+.aws/
+.codex/

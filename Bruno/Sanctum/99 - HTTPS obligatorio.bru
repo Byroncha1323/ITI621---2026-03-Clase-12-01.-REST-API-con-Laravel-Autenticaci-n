@@ -1,0 +1,20 @@
+meta {
+  name: HTTPS obligatorio sin enviar credenciales
+  type: http
+  seq: 99
+}
+
+get {
+  url: http://127.0.0.1:8001/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 403 por transporte sin TLS", function () { expect(res.getStatus()).to.equal(403); });
+  test("Exige HTTPS", function () { expect(res.getBody().message).to.equal("Se requiere HTTPS."); });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Login válido
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/api/login
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+
+  if (res.getStatus() === 200) { bru.setVar("token", res.getBody().token); }
+}

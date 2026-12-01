@@ -1,0 +1,129 @@
+01 - Contraseña incorrecta (401 Unauthorized) - 232 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+02 - Login incompleto (422 Unprocessable Entity) - 45 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+03 - Login válido (200 OK) - 227 ms
+Tests
+   ✓ HTTP 200
+04 - Segundo token mismo usuario (200 OK) - 227 ms
+Tests
+   ✓ HTTP 200
+05 - Identidad sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+06 - Lista estudiantes sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+07 - Detalle estudiante sin credenciales (401 Unauthorized) - 46 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+08 - Registrar estudiante sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+09 - Materias sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+10 - Matrículas sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+11 - Logout sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+12 - Credencial inválida (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+13 - Identidad autenticada sin secretos (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ No expone secretos
+14 - Listar estudiantes (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Datos académicos
+15 - Detalle con materias relacionadas (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Relación estudiante materias
+16 - Estudiante inexistente (404 Not Found) - 44 ms
+Tests
+   ✓ HTTP 404
+   ✓ Sin datos protegidos
+17 - Registrar estudiante válido (201 Created) - 44 ms
+Tests
+   ✓ HTTP 201
+18 - Consultar estudiante recién creado (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Persistencia
+19 - Rechazar estudiante duplicado (422 Unprocessable Entity) - 43 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+   ✓ Unicidad
+20 - Campos obligatorios (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+21 - Datos inválidos (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+22 - JSON mal formado (400 Bad Request) - 44 ms
+Tests
+   ✓ HTTP 400
+   ✓ Sin datos protegidos
+23 - Consultar materias (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Catálogo
+24 - Consultar matrículas (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Matrículas
+25 - Revocar solamente token actual (200 OK) - 47 ms
+Tests
+   ✓ HTTP 200
+26 - Token revocado rechazado (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+27 - Segundo token continúa activo (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+28 - Revocar segundo token (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+99 - HTTPS obligatorio (403 Forbidden) - 6 ms
+Tests
+   ✓ HTTP 403 por transporte sin TLS
+   ✓ Exige HTTPS
+
+📊 Execution Summary
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 29 (29 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │     53/53      │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │      4550      │
+└───────────────┴────────────────┘
+Wrote html results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Sanctum.html
+Wrote json results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Sanctum.json
+Wrote junit results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Sanctum.xml

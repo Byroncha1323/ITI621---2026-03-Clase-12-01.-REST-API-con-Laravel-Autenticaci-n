@@ -1,0 +1,1435 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "01 - Contraseña incorrecta.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/login",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/login",
+          "responseTime": 239,
+          "duration": 239,
+          "size": 42
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "i2sFEzve0R4aAq_XDtHXM"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "Wd2cNZHvitEesgVfh-CAo"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.524819297,
+        "name": "Contraseña incorrecta",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/01 - Contraseña incorrecta",
+        "path": "01 - Contraseña incorrecta",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 - Login incompleto.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/login",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/login",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 160
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "NLC8Oas_nGtYzGcbdL4F7"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "rDkjkKtEjJ1NHSF5kN3sn"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.135107716,
+        "name": "Login incompleto",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/02 - Login incompleto",
+        "path": "02 - Login incompleto",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Login válido.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/login",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/login",
+          "responseTime": 218,
+          "duration": 218,
+          "size": 376
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "tDs1IoMsf4-KL9LgZJC2N"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.301901627,
+        "name": "Login válido",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/03 - Login válido",
+        "path": "03 - Login válido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 - Identidad sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "WlHVobF7FE-W31P2bYhvW"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "YnY_Px1c9h85icv2M71B7"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.124066837,
+        "name": "Identidad sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/04 - Identidad sin credenciales",
+        "path": "04 - Identidad sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 - Lista estudiantes sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "Sal0QokxDn0ei5kV_GjcL"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "Ai-hNzlRv6I2xEv54bV0M"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.146059822,
+        "name": "Lista estudiantes sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/05 - Lista estudiantes sin credenciales",
+        "path": "05 - Lista estudiantes sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 - Detalle estudiante sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes/1",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/1",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "TaLYDepBijJNm02PgzF2W"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "uIu-vP2mN-ZUPfCTVIyIZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.132194377,
+        "name": "Detalle estudiante sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/06 - Detalle estudiante sin credenciales",
+        "path": "06 - Detalle estudiante sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 - Registrar estudiante sin credenciales.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "MDfWPKDMlKv0bcriGUzfi"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "jkz-ttWzXsDFsArnCBQpq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.137830589,
+        "name": "Registrar estudiante sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/07 - Registrar estudiante sin credenciales",
+        "path": "07 - Registrar estudiante sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "08 - Materias sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 48,
+          "duration": 48,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "yJpZpWIX0lLYeekeglXiW"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "1kmWO05x7Dk3V5t6FphrI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.137295707,
+        "name": "Materias sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/08 - Materias sin credenciales",
+        "path": "08 - Materias sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "09 - Matrículas sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/matriculas",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/matriculas",
+          "responseTime": 46,
+          "duration": 46,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "BODd1TZE8vAFGQPYLjtg9"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "GghzJpI2_VgIJIWD4652l"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.149810613,
+        "name": "Matrículas sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/09 - Matrículas sin credenciales",
+        "path": "09 - Matrículas sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "10 - Logout sin credenciales.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/logout",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/logout",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "5akzFIrfzYEUK99vLcvQg"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "K3BDFn92zeeAEujnOPeOv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.144011553,
+        "name": "Logout sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/10 - Logout sin credenciales",
+        "path": "10 - Logout sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "11 - Credencial inválida.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 46,
+          "duration": 46,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "DQ0sz91YkMqvDHxJvIdsx"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "kGE-M19SNkziSwPrqsq-T"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129533762,
+        "name": "Credencial inválida",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/11 - Credencial inválida",
+        "path": "11 - Credencial inválida",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "12 - Identidad autenticada sin secretos.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "uXFeYUVIKfLBGvbLtbxLc"
+          },
+          {
+            "description": "No expone secretos",
+            "status": "pass",
+            "uid": "lrwmR8QYx93G36e872Ie5"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.127223348,
+        "name": "Identidad autenticada sin secretos",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/12 - Identidad autenticada sin secretos",
+        "path": "12 - Identidad autenticada sin secretos",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "13 - Listar estudiantes.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 43,
+          "duration": 43,
+          "size": 2273
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "TQcE0TBLbu2mjF6wyQmGw"
+          },
+          {
+            "description": "Datos académicos",
+            "status": "pass",
+            "uid": "5v5cDJ779gumEwHqcf1rc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.132849208,
+        "name": "Listar estudiantes",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/13 - Listar estudiantes",
+        "path": "13 - Listar estudiantes",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "14 - Detalle con materias relacionadas.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes/1",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/1",
+          "responseTime": 47,
+          "duration": 47,
+          "size": 626
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "QgYb4QhWeq373Whj7dCQy"
+          },
+          {
+            "description": "Relación estudiante materias",
+            "status": "pass",
+            "uid": "lrA5mYSQgJJVSIzaVeapc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.141331587,
+        "name": "Detalle con materias relacionadas",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/14 - Detalle con materias relacionadas",
+        "path": "14 - Detalle con materias relacionadas",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "15 - Estudiante inexistente.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes/99999999",
+          "headers": {}
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/99999999",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 39
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 404",
+            "status": "pass",
+            "uid": "Ac8CjM186AnImKgCnrzjX"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "Ii9ZiFLkHDsSGTk_gz_kT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.125464253,
+        "name": "Estudiante inexistente",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/15 - Estudiante inexistente",
+        "path": "15 - Estudiante inexistente",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "16 - Registrar estudiante válido.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 313
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 201",
+            "status": "pass",
+            "uid": "fk182BKwFc32lKvvl4dft"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.126454838,
+        "name": "Registrar estudiante válido",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/16 - Registrar estudiante válido",
+        "path": "16 - Registrar estudiante válido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "17 - Consultar estudiante recién creado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/estudiantes/10",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/10",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 278
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "7n9f_eAfRs_qjfNVbjwjS"
+          },
+          {
+            "description": "Persistencia",
+            "status": "pass",
+            "uid": "KhUXc3RNKkXLN_Y2mqZtX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.125437188,
+        "name": "Consultar estudiante recién creado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/17 - Consultar estudiante recién creado",
+        "path": "17 - Consultar estudiante recién creado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "18 - Rechazar estudiante duplicado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 190
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "o8gCEHGD1Sc_xa6n4ekL8"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "ZXDsrrMUz8U_PaGAJQiDV"
+          },
+          {
+            "description": "Unicidad",
+            "status": "pass",
+            "uid": "6FsLkmJqyGo_XqduROHWd"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.126064258,
+        "name": "Rechazar estudiante duplicado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/18 - Rechazar estudiante duplicado",
+        "path": "18 - Rechazar estudiante duplicado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "19 - Campos obligatorios.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 331
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "VppIAAxk7ZQ7b0dQGYxWe"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "LhaGrrFplQrQ-J6wUq-mj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.12772174,
+        "name": "Campos obligatorios",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/19 - Campos obligatorios",
+        "path": "19 - Campos obligatorios",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "20 - Datos inválidos.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 296
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "RPHbfsPnZP_eQc3MCLQ8i"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "L8YIaO1J3vTtziCuN0hoQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.128993475,
+        "name": "Datos inválidos",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/20 - Datos inválidos",
+        "path": "20 - Datos inválidos",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "21 - JSON mal formado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 31
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 400",
+            "status": "pass",
+            "uid": "QWXobnuZ92UlFklKui7NW"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "XrTX60QfWL9TrS5AhuJvI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129955418,
+        "name": "JSON mal formado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/21 - JSON mal formado",
+        "path": "21 - JSON mal formado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "22 - Consultar materias.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 522
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "SkzAfQSvYWam8ExmSC1sc"
+          },
+          {
+            "description": "Catálogo",
+            "status": "pass",
+            "uid": "SbHgWMpeGEc0d6BiQ9zCH"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.124944852,
+        "name": "Consultar materias",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/22 - Consultar materias",
+        "path": "22 - Consultar materias",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "23 - Consultar matrículas.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/matriculas",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/matriculas",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 1865
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "QmdLM3nggS8jy5g7fCP7f"
+          },
+          {
+            "description": "Matrículas",
+            "status": "pass",
+            "uid": "-iOf7m_g1TvVhL8JWlxAi"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.12452833,
+        "name": "Consultar matrículas",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/23 - Consultar matrículas",
+        "path": "23 - Consultar matrículas",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "24 - Firma JWT alterada.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "INnaQc2OYiI2L_re1lnmE"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "26TPkLSdM4tK4r_8zJlb_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.198871816,
+        "name": "Firma JWT alterada",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/24 - Firma JWT alterada",
+        "path": "24 - Firma JWT alterada",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "25 - Payload JWT alterado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "OOl5tiFqAOQmBHM4MVG3U"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "g4kqdCg1SYkhpau_hXiMx"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.194582594,
+        "name": "Payload JWT alterado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/25 - Payload JWT alterado",
+        "path": "25 - Payload JWT alterado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "26 - JWT tiene tres segmentos.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "FdmFkMwwRUPXnzVtlsnp5"
+          },
+          {
+            "description": "Formato JWT",
+            "status": "pass",
+            "uid": "511u4tHT1oY4oTmMURneF"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.151934966,
+        "name": "JWT tiene tres segmentos",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/26 - JWT tiene tres segmentos",
+        "path": "26 - JWT tiene tres segmentos",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "27 - JWT firmado pero expirado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "2Yo6OdGteEHdtxpibkJcn"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "IEqZlgmkjxLTHlugP9hzz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.128895775,
+        "name": "JWT firmado pero expirado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/27 - JWT firmado pero expirado",
+        "path": "27 - JWT firmado pero expirado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "28 - Token en URL rechazado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me?token=[REDACTADO]",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me?token=[REDACTADO]",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "6ZQraO7Tpi7sj8rvxyuZy"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "D0OaxddRB8t8zZWOOgLDA"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129791797,
+        "name": "Token en URL rechazado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/28 - Token en URL rechazado",
+        "path": "28 - Token en URL rechazado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "29 - Renovar JWT.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/refresh",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/refresh",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 379
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "YDXDyMhs_95g3CsVBaywN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.134857782,
+        "name": "Renovar JWT",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/29 - Renovar JWT",
+        "path": "29 - Renovar JWT",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "30 - JWT anterior invalidado al renovar.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "bYxDDb5DhB21XSvrFE9QE"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "RG9sIWy1UzDZiN5NlIltB"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129511149,
+        "name": "JWT anterior invalidado al renovar",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/30 - JWT anterior invalidado al renovar",
+        "path": "30 - JWT anterior invalidado al renovar",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "31 - Nuevo JWT válido.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 43,
+          "duration": 43,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "7qHHlIxE0-of3PjuOQuXq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.126513015,
+        "name": "Nuevo JWT válido",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/31 - Nuevo JWT válido",
+        "path": "31 - Nuevo JWT válido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "32 - Revocar JWT renovado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8442/api/logout",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/logout",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 82
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "ZO8DzBRh2jwyoe1D5VZMv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.126210772,
+        "name": "Revocar JWT renovado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/32 - Revocar JWT renovado",
+        "path": "32 - Revocar JWT renovado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "33 - JWT revocado rechazado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8442/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "XhUmNVk141kTdNnXVMh-w"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "PAwGEK1JRyIC00gMDrLgk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129049528,
+        "name": "JWT revocado rechazado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/33 - JWT revocado rechazado",
+        "path": "33 - JWT revocado rechazado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "99 - HTTPS obligatorio.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:8002/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": {},
+          "url": "http://127.0.0.1/api/me",
+          "responseTime": 7,
+          "duration": 7,
+          "size": 32
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 403 por transporte sin TLS",
+            "status": "pass",
+            "uid": "88ze1Ba8y3xHkEBBcVRHS"
+          },
+          {
+            "description": "Exige HTTPS",
+            "status": "pass",
+            "uid": "4tDdTaLpq4IVmokfyRfYn"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.087422758,
+        "name": "HTTPS obligatorio sin enviar credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/JWT/99 - HTTPS obligatorio",
+        "path": "99 - HTTPS obligatorio",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 34,
+      "passedRequests": 34,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 64,
+      "passedTests": 64,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

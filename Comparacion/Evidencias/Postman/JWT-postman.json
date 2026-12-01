@@ -1,0 +1,666 @@
+{
+  "project": "JWT",
+  "tool": "Newman 6.2.1 / colecciones Postman",
+  "executed_at_utc": "2026-12-01T05:44:25.784Z",
+  "requests": 34,
+  "assertions": 63,
+  "assertions_passed": 63,
+  "failures": 0,
+  "executions": [
+    {
+      "name": "Contraseña incorrecta",
+      "method": "POST",
+      "url": "https://localhost:8442/api/login",
+      "code": 401,
+      "time_ms": 220,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Login incompleto",
+      "method": "POST",
+      "url": "https://localhost:8442/api/login",
+      "code": 422,
+      "time_ms": 48,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Login válido",
+      "method": "POST",
+      "url": "https://localhost:8442/api/login",
+      "code": 200,
+      "time_ms": 262,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Identidad sin credenciales",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 49,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Lista estudiantes sin credenciales",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 401,
+      "time_ms": 54,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Detalle estudiante sin credenciales",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes/1",
+      "code": 401,
+      "time_ms": 54,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Registrar estudiante sin credenciales",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 401,
+      "time_ms": 49,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Materias sin credenciales",
+      "method": "GET",
+      "url": "https://localhost:8442/api/materias",
+      "code": 401,
+      "time_ms": 52,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Matrículas sin credenciales",
+      "method": "GET",
+      "url": "https://localhost:8442/api/matriculas",
+      "code": 401,
+      "time_ms": 50,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Logout sin credenciales",
+      "method": "POST",
+      "url": "https://localhost:8442/api/logout",
+      "code": 401,
+      "time_ms": 52,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Credencial inválida",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 401,
+      "time_ms": 55,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Identidad autenticada sin secretos",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 200,
+      "time_ms": 52,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "No expone secretos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Listar estudiantes",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 200,
+      "time_ms": 51,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Datos académicos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Detalle con materias relacionadas",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes/1",
+      "code": 200,
+      "time_ms": 55,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Relación estudiante materias",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Estudiante inexistente",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes/99999999",
+      "code": 404,
+      "time_ms": 52,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 404",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Registrar estudiante válido",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 201,
+      "time_ms": 65,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 201",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Consultar estudiante recién creado",
+      "method": "GET",
+      "url": "https://localhost:8442/api/estudiantes/11",
+      "code": 200,
+      "time_ms": 54,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Persistencia",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Rechazar estudiante duplicado",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 422,
+      "time_ms": 63,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Unicidad",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Campos obligatorios",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 422,
+      "time_ms": 60,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Datos inválidos",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 422,
+      "time_ms": 58,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 422",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "JSON mal formado",
+      "method": "POST",
+      "url": "https://localhost:8442/api/estudiantes",
+      "code": 400,
+      "time_ms": 48,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 400",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Consultar materias",
+      "method": "GET",
+      "url": "https://localhost:8442/api/materias",
+      "code": 200,
+      "time_ms": 55,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Catálogo",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Consultar matrículas",
+      "method": "GET",
+      "url": "https://localhost:8442/api/matriculas",
+      "code": 200,
+      "time_ms": 55,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Matrículas",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Firma JWT alterada",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 52,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Payload JWT alterado",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 53,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "JWT tiene tres segmentos",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 200,
+      "time_ms": 50,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Formato JWT",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "JWT firmado pero expirado",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 58,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Token en URL rechazado",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 55,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Renovar JWT",
+      "method": "POST",
+      "url": "https://localhost:8442/api/refresh",
+      "code": 200,
+      "time_ms": 65,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "JWT anterior invalidado al renovar",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 54,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Nuevo JWT válido",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 200,
+      "time_ms": 59,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "Revocar JWT renovado",
+      "method": "POST",
+      "url": "https://localhost:8442/api/logout",
+      "code": 200,
+      "time_ms": 72,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 200",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "JWT revocado rechazado",
+      "method": "GET",
+      "url": "https://localhost:8442/api/me",
+      "code": 401,
+      "time_ms": 56,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "HTTP 401",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Sin datos protegidos",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "HTTPS obligatorio sin credenciales",
+      "method": "GET",
+      "url": "http://127.0.0.1:8002/api/me",
+      "code": 403,
+      "time_ms": 15,
+      "request_error": false,
+      "tests": [
+        {
+          "name": "Exige HTTPS",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}

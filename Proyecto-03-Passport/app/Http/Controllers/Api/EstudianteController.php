@@ -48,7 +48,7 @@ class EstudianteController extends Controller
         $validated = $request->validate([
             'nombre' => 'required|string|max:100',
             'apellidos' => 'required|string|max:100',
-            'correo' => 'required|email|unique:estudiantes,correo',
+            'correo' => 'required|email|max:255|unique:estudiantes,correo',
             'identificacion' => 'required|string|max:30|unique:estudiantes,identificacion',
             'fecha_nacimiento' => 'required|date|before:today',
         ]);

@@ -1,0 +1,27 @@
+meta {
+  name: ROPC deshabilitado
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/oauth/token
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "grant_type": "password"
+  }
+}
+
+tests {
+  test("HTTP 400", function () { expect(res.getStatus()).to.equal(400); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

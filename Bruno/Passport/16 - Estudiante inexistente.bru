@@ -1,0 +1,21 @@
+meta {
+  name: Estudiante inexistente
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{base_url}}/api/estudiantes/99999999
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 404", function () { expect(res.getStatus()).to.equal(404); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

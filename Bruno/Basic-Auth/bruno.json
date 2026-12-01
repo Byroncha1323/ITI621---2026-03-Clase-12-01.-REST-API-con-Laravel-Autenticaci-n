@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "API Académica — Basic-Auth",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

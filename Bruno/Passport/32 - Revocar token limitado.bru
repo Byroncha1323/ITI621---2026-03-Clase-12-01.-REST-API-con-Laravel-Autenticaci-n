@@ -1,0 +1,20 @@
+meta {
+  name: Revocar token limitado
+  type: http
+  seq: 32
+}
+
+post {
+  url: {{base_url}}/api/logout
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{limited_token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

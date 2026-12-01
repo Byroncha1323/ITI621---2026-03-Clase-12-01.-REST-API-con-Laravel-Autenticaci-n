@@ -1,0 +1,46 @@
+{
+  "fecha_utc": "2026-12-01T05:01:27.505480+00:00",
+  "phpunit": [],
+  "bruno": [
+    {
+      "proyecto": "Sanctum",
+      "exit_code": 0,
+      "solicitudes": 29,
+      "solicitudes_correctas": 29,
+      "pruebas": 53,
+      "pruebas_correctas": 53
+    },
+    {
+      "proyecto": "JWT",
+      "exit_code": 0,
+      "solicitudes": 34,
+      "solicitudes_correctas": 34,
+      "pruebas": 64,
+      "pruebas_correctas": 64
+    },
+    {
+      "proyecto": "Passport",
+      "exit_code": 0,
+      "solicitudes": 33,
+      "solicitudes_correctas": 33,
+      "pruebas": 61,
+      "pruebas_correctas": 61
+    },
+    {
+      "proyecto": "API-Key",
+      "exit_code": 0,
+      "solicitudes": 27,
+      "solicitudes_correctas": 27,
+      "pruebas": 51,
+      "pruebas_correctas": 51
+    },
+    {
+      "proyecto": "Basic-Auth",
+      "exit_code": 0,
+      "solicitudes": 29,
+      "solicitudes_correctas": 29,
+      "pruebas": 59,
+      "pruebas_correctas": 59
+    }
+  ]
+}

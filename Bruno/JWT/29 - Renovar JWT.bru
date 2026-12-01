@@ -1,0 +1,22 @@
+meta {
+  name: Renovar JWT
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{base_url}}/api/refresh
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+
+  if (res.getStatus() === 200) { bru.setVar("refreshed_token", res.getBody().access_token); }
+}

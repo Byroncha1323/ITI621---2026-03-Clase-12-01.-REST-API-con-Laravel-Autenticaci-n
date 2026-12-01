@@ -1,118 +1,1088 @@
 {
   "info": {
-    "name": "Proyecto 01 - Laravel Sanctum (API Academica)",
-    "description": "Colección de pruebas para autenticación mediante tokens personales con Laravel Sanctum (importable en Postman y Bruno). Usa variables de entorno sin secretos reales.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "name": "API Académica Sanctum",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección del taller ITI-621. Ejecutar completa y en orden con su entorno privado generado por scripts/setup.py. Configuración, TLS y variables: Postman/README.md. Los tokens temporales se capturan como variables de colección; las credenciales se toman del entorno."
   },
   "variable": [
-    { "key": "base_url", "value": "http://127.0.0.1:8001" },
-    { "key": "user_email", "value": "ana.morales@institucion.edu.cr" },
-    { "key": "user_password", "value": "" },
-    { "key": "sanctum_token", "value": "" }
+    {
+      "key": "base_url",
+      "value": "https://localhost:8441"
+    },
+    {
+      "key": "email",
+      "value": "ana.morales@institucion.edu.cr"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "client_id",
+      "value": ""
+    },
+    {
+      "key": "client_secret",
+      "value": ""
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    },
+    {
+      "key": "other_api_key",
+      "value": ""
+    },
+    {
+      "key": "expired_token",
+      "value": ""
+    },
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "student_id",
+      "value": "1"
+    },
+    {
+      "key": "created_id",
+      "value": ""
+    }
   ],
   "item": [
     {
-      "name": "1. Autenticacion",
+      "name": "01 - Autenticación o presentación de credenciales",
       "item": [
         {
-          "name": "1.1 Login credenciales correctas (200)",
+          "name": "Contraseña incorrecta",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\",\n  \"device_name\": \"dispositivo-1\"\n}"
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"incorrecta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
             },
-            "url": "{{base_url}}/api/login"
-          }
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"run_id\", Date.now().toString());"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "1.2 Login contrasena incorrecta (401)",
+          "name": "Login incompleto",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"clave_invalida\"\n}"
-            },
-            "url": "{{base_url}}/api/login"
-          }
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.expect(pm.response.code).to.equal(422); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "1.3 Consultar /me con token valido (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
-            ],
-            "url": "{{base_url}}/api/me"
-          }
-        },
-        {
-          "name": "1.4 Cerrar sesion / revocar token actual (200)",
+          "name": "Login válido",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
-            "url": "{{base_url}}/api/logout"
-          }
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"token\", pm.response.json().token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Segundo token mismo usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"second_token\", pm.response.json().token); }"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "2. Recursos Academicos y Casos Fallidos",
+      "name": "02 - Credenciales ausentes e inválidas",
       "item": [
         {
-          "name": "2.1 Consultar /estudiantes con token valido (200)",
+          "name": "Identidad sin credenciales",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
             ],
-            "url": "{{base_url}}/api/estudiantes"
-          }
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "2.2 Consultar /materias con token valido (200)",
+          "name": "Lista estudiantes sin credenciales",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{sanctum_token}}" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
             ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle estudiante sin credenciales",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar estudiante sin credenciales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Materias sin credenciales",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
             "url": "{{base_url}}/api/materias"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "2.3 Consultar /estudiantes sin token (401)",
+          "name": "Matrículas sin credenciales",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
             ],
-            "url": "{{base_url}}/api/estudiantes"
-          }
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/matriculas"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "2.4 Consultar /estudiantes con token invalido (401)",
+          "name": "Logout sin credenciales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Credencial inválida",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer token_falso_invalido" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer incorrecto"
+              }
             ],
+            "auth": {
+              "type": "noauth"
+            },
             "url": "{{base_url}}/api/estudiantes"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Recursos académicos y validación",
+      "item": [
+        {
+          "name": "Identidad autenticada sin secretos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"No expone secretos\", function () { const body = JSON.stringify(pm.response.json()); [\"password\", \"secret\", \"key_hash\", \"remember_token\"].forEach(function (key) { pm.expect(body).not.to.include(\"\\\"\" + key + \"\\\":\"); }); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar estudiantes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"Datos académicos\", function () { pm.expect(pm.response.json().data.length).to.be.at.least(3); pm.collectionVariables.set(\"student_id\", pm.response.json().data[0].id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle con materias relacionadas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes/{{student_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"Relación estudiante materias\", function () { pm.expect(pm.response.json().data.materias).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estudiante inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes/99999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.expect(pm.response.code).to.equal(404); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar estudiante válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Lucía\",\n  \"apellidos\": \"Mora Bruno\",\n  \"correo\": \"bruno-{{run_id}}@example.test\",\n  \"identificacion\": \"bru-{{run_id}}\",\n  \"fecha_nacimiento\": \"2001-04-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.expect(pm.response.code).to.equal(201); });",
+                  "",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"created_id\", pm.response.json().data.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar estudiante recién creado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes/{{created_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"Persistencia\", function () { pm.expect(pm.response.json().data.apellidos).to.equal(\"Mora Bruno\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rechazar estudiante duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Lucía\",\n  \"apellidos\": \"Mora Bruno\",\n  \"correo\": \"bruno-{{run_id}}@example.test\",\n  \"identificacion\": \"bru-{{run_id}}\",\n  \"fecha_nacimiento\": \"2001-04-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.expect(pm.response.code).to.equal(422); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });",
+                  "pm.test(\"Unicidad\", function () { pm.expect(pm.response.json().errors).to.have.property(\"correo\"); pm.expect(pm.response.json().errors).to.have.property(\"identificacion\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Campos obligatorios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.expect(pm.response.code).to.equal(422); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Datos inválidos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Lucía\",\n  \"apellidos\": \"Mora Bruno\",\n  \"correo\": \"incorrecto\",\n  \"identificacion\": \"bru-{{run_id}}\",\n  \"fecha_nacimiento\": \"2999-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.expect(pm.response.code).to.equal(422); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "JSON mal formado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.api+json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{malformado",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.expect(pm.response.code).to.equal(400); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar materias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/materias"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"Catálogo\", function () { pm.expect(pm.response.json().data.length).to.be.at.least(3); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar matrículas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/matriculas"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });",
+                  "pm.test(\"Matrículas\", function () { pm.expect(pm.response.json().data.length).to.be.at.least(3); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Ciclo de vida y pruebas del mecanismo",
+      "item": [
+        {
+          "name": "Revocar solamente token actual",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token revocado rechazado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.expect(pm.response.code).to.equal(401); });",
+                  "pm.test(\"Sin datos protegidos\", function () { pm.expect(pm.response.json()).not.to.have.property(\"data\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Segundo token continúa activo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{second_token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revocar segundo token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{second_token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{base_url}}/api/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.expect(pm.response.code).to.equal(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Transporte HTTPS",
+      "item": [
+        {
+          "name": "HTTPS obligatorio sin credenciales",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8001/api/me",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Exige HTTPS\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

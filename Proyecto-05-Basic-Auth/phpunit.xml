@@ -18,6 +18,9 @@
         </include>
     </source>
     <php>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="JWT_SECRET" value="test-only-jwt-signing-secret-with-at-least-64-characters-000000000000"/>
+        <env name="DEMO_USER_PASSWORD" value="SoloPruebas2026!"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

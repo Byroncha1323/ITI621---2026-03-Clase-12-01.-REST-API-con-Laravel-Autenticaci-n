@@ -1,0 +1,27 @@
+meta {
+  name: No permite emitir claves públicamente
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/login
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Intruso"
+  }
+}
+
+tests {
+  test("HTTP 404", function () { expect(res.getStatus()).to.equal(404); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

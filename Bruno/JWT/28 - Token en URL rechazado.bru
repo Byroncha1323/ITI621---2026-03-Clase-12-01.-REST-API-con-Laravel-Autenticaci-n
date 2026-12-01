@@ -1,0 +1,20 @@
+meta {
+  name: Token en URL rechazado
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{base_url}}/api/me?token={{token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

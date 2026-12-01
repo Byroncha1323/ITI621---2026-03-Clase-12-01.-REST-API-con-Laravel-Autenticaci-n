@@ -1,0 +1,20 @@
+meta {
+  name: Scope correcto devuelve 200
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{limited_token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

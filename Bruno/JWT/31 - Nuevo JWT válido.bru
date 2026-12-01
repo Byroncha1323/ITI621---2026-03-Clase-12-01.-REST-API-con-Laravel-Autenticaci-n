@@ -1,0 +1,20 @@
+meta {
+  name: Nuevo JWT válido
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{base_url}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{refreshed_token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

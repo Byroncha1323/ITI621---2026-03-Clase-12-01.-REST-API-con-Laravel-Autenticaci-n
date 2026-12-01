@@ -1,0 +1,22 @@
+meta {
+  name: Base64 inválido
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{base_url}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Basic !!!
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+  test("Desafío HTTP Basic", function () { expect(res.getHeader("www-authenticate")).to.include("Basic realm="); });
+}

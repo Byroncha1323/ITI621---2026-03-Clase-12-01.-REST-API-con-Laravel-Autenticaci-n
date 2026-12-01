@@ -1,0 +1,1250 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "01 - Contraseña incorrecta.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 235,
+          "duration": 235,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "H1PIvqFyfeV_qWe31XO65"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "wzqi4ZXkczIYgeVaagoTs"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.514373564,
+        "name": "Contraseña incorrecta",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/01 - Contraseña incorrecta",
+        "path": "01 - Contraseña incorrecta",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 - Login equivalente sin token.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/login",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/login",
+          "responseTime": 217,
+          "duration": 217,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "Uaq_C_IYvFlO7FKCX6nsq"
+          },
+          {
+            "description": "Sin token de sesión",
+            "status": "pass",
+            "uid": "Um_QeB-UnmId5jQ31IHWq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.301597433,
+        "name": "Login equivalente sin token",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/02 - Login equivalente sin token",
+        "path": "02 - Login equivalente sin token",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Identidad sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "VvF07_bpmQUFaPfZ4NfN9"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "UGsTs9AFZ-KO_Ks-w5MpY"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.137177338,
+        "name": "Identidad sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/03 - Identidad sin credenciales",
+        "path": "03 - Identidad sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 - Lista estudiantes sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "iUvvx9fLORTmJbVSzA-tl"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "bCb0n5GTtHU8NqihGE2x0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.133497497,
+        "name": "Lista estudiantes sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/04 - Lista estudiantes sin credenciales",
+        "path": "04 - Lista estudiantes sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 - Detalle estudiante sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes/1",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/1",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "ozzpIvBxLeSaOprVi_DD8"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "IJVMebEZM_oT_PfV-HzE-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.134657069,
+        "name": "Detalle estudiante sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/05 - Detalle estudiante sin credenciales",
+        "path": "05 - Detalle estudiante sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 - Registrar estudiante sin credenciales.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "CXz86hJQjS-eUa18YKg5y"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "_lqvxTIEzEhlxnnXbW8as"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.132957633,
+        "name": "Registrar estudiante sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/06 - Registrar estudiante sin credenciales",
+        "path": "06 - Registrar estudiante sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 - Materias sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "DhyogfU_1f7eV6gBmLDpT"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "fimnpbWCgezpAWxcwCp-X"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129755418,
+        "name": "Materias sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/07 - Materias sin credenciales",
+        "path": "07 - Materias sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "08 - Matrículas sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/matriculas",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/matriculas",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "BSwiyNlnKq-47L9WP_shA"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "ZZKspUwWEDP1w0Vb9Y0D9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.135295678,
+        "name": "Matrículas sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/08 - Matrículas sin credenciales",
+        "path": "08 - Matrículas sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "09 - Logout sin credenciales.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/logout",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/logout",
+          "responseTime": 46,
+          "duration": 46,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "qteUFY7JbemcCSFUl2jcO"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "fh0PIAM8upAjPGsJrd74x"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.150543062,
+        "name": "Logout sin credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/09 - Logout sin credenciales",
+        "path": "09 - Logout sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "10 - Credencial inválida.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "JFUnmS097LppaBDiBpkCN"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "B75I5sW8uJFPE32U6IWRe"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.131122079,
+        "name": "Credencial inválida",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/10 - Credencial inválida",
+        "path": "10 - Credencial inválida",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "11 - Identidad autenticada sin secretos.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 217,
+          "duration": 217,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "bmt-PnFeMqfFMfSjSReQk"
+          },
+          {
+            "description": "No expone secretos",
+            "status": "pass",
+            "uid": "rwkguMWD3SmxQDZZsT_Ch"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.296437138,
+        "name": "Identidad autenticada sin secretos",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/11 - Identidad autenticada sin secretos",
+        "path": "11 - Identidad autenticada sin secretos",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "12 - Listar estudiantes.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 220,
+          "duration": 220,
+          "size": 2018
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "8lcGLKjk5hwv3NqZcAhFo"
+          },
+          {
+            "description": "Datos académicos",
+            "status": "pass",
+            "uid": "tWDLRNyMTC_HEaz0FCcIY"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.299931713,
+        "name": "Listar estudiantes",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/12 - Listar estudiantes",
+        "path": "12 - Listar estudiantes",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "13 - Detalle con materias relacionadas.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes/1",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/1",
+          "responseTime": 219,
+          "duration": 219,
+          "size": 626
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "Mh4JkxoRUVI02QgoxSQ2S"
+          },
+          {
+            "description": "Relación estudiante materias",
+            "status": "pass",
+            "uid": "WO0azTzTlMiE50Q-nINUC"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.302943208,
+        "name": "Detalle con materias relacionadas",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/13 - Detalle con materias relacionadas",
+        "path": "13 - Detalle con materias relacionadas",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "14 - Estudiante inexistente.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes/99999999",
+          "headers": {}
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/99999999",
+          "responseTime": 219,
+          "duration": 219,
+          "size": 39
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 404",
+            "status": "pass",
+            "uid": "oQsqfaWn50nbEBg1_XnGo"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "bqfwKk1gHti2-0cNw7JFI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.298063425,
+        "name": "Estudiante inexistente",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/14 - Estudiante inexistente",
+        "path": "14 - Estudiante inexistente",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "15 - Registrar estudiante válido.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 227,
+          "duration": 227,
+          "size": 312
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 201",
+            "status": "pass",
+            "uid": "BQ8bvMuXJY3ue4IKw7RzC"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.309060321,
+        "name": "Registrar estudiante válido",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/15 - Registrar estudiante válido",
+        "path": "15 - Registrar estudiante válido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "16 - Consultar estudiante recién creado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/estudiantes/9",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/9",
+          "responseTime": 221,
+          "duration": 221,
+          "size": 277
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "2UzqzEmiY4FX6WHQ28pQz"
+          },
+          {
+            "description": "Persistencia",
+            "status": "pass",
+            "uid": "6bjaFT8-PjEjHZ8islQcT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.299480897,
+        "name": "Consultar estudiante recién creado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/16 - Consultar estudiante recién creado",
+        "path": "16 - Consultar estudiante recién creado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "17 - Rechazar estudiante duplicado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 219,
+          "duration": 219,
+          "size": 190
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "c7RQ9k-1mZ4Y3L2zflSqV"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "zy4OPPZ1ggIaOXUcWOYLj"
+          },
+          {
+            "description": "Unicidad",
+            "status": "pass",
+            "uid": "2KKhqxkt-AnMPyLEgRGwd"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.300864097,
+        "name": "Rechazar estudiante duplicado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/17 - Rechazar estudiante duplicado",
+        "path": "17 - Rechazar estudiante duplicado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "18 - Campos obligatorios.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 222,
+          "duration": 222,
+          "size": 331
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "4HONafdrNlnw7DFEeqeTW"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "k2r2yBXGHfuc5VP2M7Q3e"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.301044465,
+        "name": "Campos obligatorios",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/18 - Campos obligatorios",
+        "path": "18 - Campos obligatorios",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "19 - Datos inválidos.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 217,
+          "duration": 217,
+          "size": 296
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 422",
+            "status": "pass",
+            "uid": "qapBz5UmR91Xd_gvYptky"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "nFhVf_bdU4CvyDkeSwu2M"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.296769726,
+        "name": "Datos inválidos",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/19 - Datos inválidos",
+        "path": "19 - Datos inválidos",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "20 - JSON mal formado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 46,
+          "duration": 46,
+          "size": 31
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 400",
+            "status": "pass",
+            "uid": "MTZ6MbmXfh7mJExLWyyj9"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "nV6TDSrYsRbha_chaFT2q"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.141057385,
+        "name": "JSON mal formado",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/20 - JSON mal formado",
+        "path": "20 - JSON mal formado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "21 - Consultar materias.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 219,
+          "duration": 219,
+          "size": 522
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "bQxJrJfYPnrPwyaoZ0NIu"
+          },
+          {
+            "description": "Catálogo",
+            "status": "pass",
+            "uid": "J3j5swYVNo6pRhDPVUtw5"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.297077826,
+        "name": "Consultar materias",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/21 - Consultar materias",
+        "path": "21 - Consultar materias",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "22 - Consultar matrículas.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/matriculas",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/matriculas",
+          "responseTime": 218,
+          "duration": 218,
+          "size": 1865
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "_4gBAX5XMBAI6Ja8CCOPE"
+          },
+          {
+            "description": "Matrículas",
+            "status": "pass",
+            "uid": "yLJEEcLKxmCzMWmebolVy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.296728116,
+        "name": "Consultar matrículas",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/22 - Consultar matrículas",
+        "path": "22 - Consultar matrículas",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "23 - Base64 inválido.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "_FGHX1OYAAa-h9Za61nfF"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "VOJcb4J-y5UOgRVtJVqxk"
+          },
+          {
+            "description": "Desafío HTTP Basic",
+            "status": "pass",
+            "uid": "Qww47qYscCglpuzIq1d0i"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.132747711,
+        "name": "Base64 inválido",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/23 - Base64 inválido",
+        "path": "23 - Base64 inválido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "24 - Sin separador usuario contraseña.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "1fDt8DX1jnSBWcrYGqKER"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "1Orrfb7IUuQNaOEYunC-w"
+          },
+          {
+            "description": "Desafío HTTP Basic",
+            "status": "pass",
+            "uid": "6fPeb3ijdlFGA5BGt_OnP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.131391286,
+        "name": "Sin separador usuario contraseña",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/24 - Sin separador usuario contraseña",
+        "path": "24 - Sin separador usuario contraseña",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "25 - Esquema incorrecto.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 44,
+          "duration": 44,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "3PVTC1CCFV2cVzLPMtGCe"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "20LsCRyMmay8IeHM1vegI"
+          },
+          {
+            "description": "Desafío HTTP Basic",
+            "status": "pass",
+            "uid": "3JSRmTn3sDSpQ-RujCAfC"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.129743761,
+        "name": "Esquema incorrecto",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/25 - Esquema incorrecto",
+        "path": "25 - Esquema incorrecto",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "26 - Logout explica ausencia de sesión.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost:8445/api/logout",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/logout",
+          "responseTime": 218,
+          "duration": 218,
+          "size": 128
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "FvVITKtdTYcOcnv89r5be"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.296787508,
+        "name": "Logout explica ausencia de sesión",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/26 - Logout explica ausencia de sesión",
+        "path": "26 - Logout explica ausencia de sesión",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "27 - Credenciales siguen válidas tras logout.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 218,
+          "duration": 218,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 200",
+            "status": "pass",
+            "uid": "ULLBh270EPJJ5tFc1zz8x"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.296718787,
+        "name": "Credenciales siguen válidas tras logout",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/27 - Credenciales siguen válidas tras logout",
+        "path": "27 - Credenciales siguen válidas tras logout",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "28 - Dejar de enviar credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost:8445/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 401",
+            "status": "pass",
+            "uid": "yVa5UpBTUAwZJnokd1xtJ"
+          },
+          {
+            "description": "Sin datos protegidos",
+            "status": "pass",
+            "uid": "qaWCxrgSP2M7jFNBB7-HI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.134199814,
+        "name": "Dejar de enviar credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/28 - Dejar de enviar credenciales",
+        "path": "28 - Dejar de enviar credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "99 - HTTPS obligatorio.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:8005/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": {},
+          "url": "http://127.0.0.1/api/me",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 32
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "HTTP 403 por transporte sin TLS",
+            "status": "pass",
+            "uid": "sr1iVfcIxmP5eDpopihCi"
+          },
+          {
+            "description": "Exige HTTPS",
+            "status": "pass",
+            "uid": "weqI1Hw9n2Sw9sfyFMFnQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.088616073,
+        "name": "HTTPS obligatorio sin enviar credenciales",
+        "suitename": "/home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Bruno/Basic-Auth/99 - HTTPS obligatorio",
+        "path": "99 - HTTPS obligatorio",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 29,
+      "passedRequests": 29,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 59,
+      "passedTests": 59,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

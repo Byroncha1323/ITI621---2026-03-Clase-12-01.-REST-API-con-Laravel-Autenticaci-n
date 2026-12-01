@@ -36,11 +36,11 @@ class ValidateApiKey
         if ($client->estado !== 'activa') {
             return response()->json([
                 'message' => 'La API Key de esta aplicación se encuentra inactiva.',
-            ], 403);
+            ], 401);
         }
 
         // Rate limiting por consumidor (60 peticiones por minuto)
-        $rateKey = 'api_client:' . $client->id;
+        $rateKey = 'api_client:'.$client->id;
         if (RateLimiter::tooManyAttempts($rateKey, 60)) {
             return response()->json([
                 'message' => 'Límite de solicitudes excedido para este consumidor.',

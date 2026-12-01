@@ -1,0 +1,21 @@
+meta {
+  name: OAuth firmado pero expirado
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{base_url}}/api/estudiantes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{expired_token}}
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

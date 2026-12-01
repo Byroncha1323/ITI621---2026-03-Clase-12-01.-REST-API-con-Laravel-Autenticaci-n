@@ -1,0 +1,107 @@
+{
+  "fecha_utc": "2026-12-01T05:43:39.822990+00:00",
+  "phpunit": [
+    {
+      "proyecto": "Sanctum",
+      "exit_code": 0,
+      "resultado": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 25,
+        "passed": 25,
+        "assertions": 86,
+        "duration_ms": 389
+      }
+    },
+    {
+      "proyecto": "JWT",
+      "exit_code": 0,
+      "resultado": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 26,
+        "passed": 26,
+        "assertions": 92,
+        "duration_ms": 386
+      }
+    },
+    {
+      "proyecto": "Passport",
+      "exit_code": 0,
+      "resultado": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 25,
+        "passed": 25,
+        "assertions": 91,
+        "duration_ms": 1576
+      }
+    },
+    {
+      "proyecto": "API-Key",
+      "exit_code": 0,
+      "resultado": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 26,
+        "passed": 26,
+        "assertions": 147,
+        "duration_ms": 403
+      }
+    },
+    {
+      "proyecto": "Basic-Auth",
+      "exit_code": 0,
+      "resultado": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 28,
+        "passed": 28,
+        "assertions": 90,
+        "duration_ms": 351
+      }
+    }
+  ],
+  "bruno": [
+    {
+      "proyecto": "Sanctum",
+      "exit_code": 0,
+      "solicitudes": 29,
+      "solicitudes_correctas": 29,
+      "pruebas": 53,
+      "pruebas_correctas": 53
+    },
+    {
+      "proyecto": "JWT",
+      "exit_code": 0,
+      "solicitudes": 34,
+      "solicitudes_correctas": 34,
+      "pruebas": 64,
+      "pruebas_correctas": 64
+    },
+    {
+      "proyecto": "Passport",
+      "exit_code": 0,
+      "solicitudes": 33,
+      "solicitudes_correctas": 33,
+      "pruebas": 61,
+      "pruebas_correctas": 61
+    },
+    {
+      "proyecto": "API-Key",
+      "exit_code": 0,
+      "solicitudes": 27,
+      "solicitudes_correctas": 27,
+      "pruebas": 51,
+      "pruebas_correctas": 51
+    },
+    {
+      "proyecto": "Basic-Auth",
+      "exit_code": 0,
+      "solicitudes": 29,
+      "solicitudes_correctas": 29,
+      "pruebas": 59,
+      "pruebas_correctas": 59
+    }
+  ]
+}

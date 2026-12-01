@@ -1,0 +1,21 @@
+meta {
+  name: Clave de otra aplicación
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{base_url}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  X-API-Key: {{other_api_key}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("Identidad de otra aplicación", function () { expect(res.getBody().data.nombre).to.equal("Sistema Financiero"); });
+}

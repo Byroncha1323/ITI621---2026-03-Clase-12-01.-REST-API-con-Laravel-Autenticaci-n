@@ -1,0 +1,21 @@
+meta {
+  name: JWT anterior invalidado al renovar
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{base_url}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "API Académica — Sanctum",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

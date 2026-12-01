@@ -1,0 +1,33 @@
+meta {
+  name: Rechazar estudiante duplicado
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/estudiantes
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Lucía",
+    "apellidos": "Mora Bruno",
+    "correo": "bruno-{{run_id}}@example.test",
+    "identificacion": "bru-{{run_id}}",
+    "fecha_nacimiento": "2001-04-15"
+  }
+}
+
+tests {
+  test("HTTP 422", function () { expect(res.getStatus()).to.equal(422); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+  test("Unicidad", function () { expect(res.getBody().errors).to.have.property("correo"); expect(res.getBody().errors).to.have.property("identificacion"); });
+}

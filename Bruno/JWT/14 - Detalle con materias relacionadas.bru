@@ -1,0 +1,21 @@
+meta {
+  name: Detalle con materias relacionadas
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{base_url}}/api/estudiantes/{{student_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("Relación estudiante materias", function () { expect(res.getBody().data.materias).to.be.an("array"); });
+}

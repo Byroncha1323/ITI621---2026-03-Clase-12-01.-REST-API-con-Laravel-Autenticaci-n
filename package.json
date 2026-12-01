@@ -1,0 +1,14 @@
+{
+  "name": "taller-autenticacion-laravel-bruno",
+  "private": true,
+  "scripts": {
+    "test": "python3 scripts/setup.py && python3 scripts/verify.py && npm run test:postman",
+    "test:bruno": "python3 scripts/verify.py --bruno-only",
+    "test:php": "python3 scripts/verify.py --php-only",
+    "test:postman": "python3 scripts/setup.py && node scripts/verify-postman.cjs"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "4.4.0",
+    "newman": "6.2.1"
+  }
+}

@@ -1,0 +1,30 @@
+meta {
+  name: JSON mal formado
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{base_url}}/api/estudiantes
+  body: text
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/vnd.api+json
+}
+
+auth:basic {
+  username: {{email}}
+  password: {{password}}
+}
+
+body:text {
+  {malformado
+}
+
+tests {
+  test("HTTP 400", function () { expect(res.getStatus()).to.equal(400); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

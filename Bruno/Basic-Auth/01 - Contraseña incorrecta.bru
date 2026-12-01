@@ -1,0 +1,29 @@
+meta {
+  name: Contraseña incorrecta
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/estudiantes
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{email}}
+  password: incorrecta
+}
+
+script:pre-request {
+  bru.setVar("run_id", Date.now().toString());
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

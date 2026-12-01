@@ -1,0 +1,30 @@
+meta {
+  name: Campos obligatorios
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/api/estudiantes
+  body: json
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:basic {
+  username: {{email}}
+  password: {{password}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 422", function () { expect(res.getStatus()).to.equal(422); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

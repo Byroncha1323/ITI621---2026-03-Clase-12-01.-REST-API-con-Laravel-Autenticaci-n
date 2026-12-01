@@ -1,0 +1,21 @@
+meta {
+  name: Scope insuficiente devuelve 403
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{base_url}}/api/estudiantes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{limited_token}}
+}
+
+tests {
+  test("HTTP 403", function () { expect(res.getStatus()).to.equal(403); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

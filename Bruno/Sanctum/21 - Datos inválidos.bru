@@ -1,0 +1,32 @@
+meta {
+  name: Datos inválidos
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{base_url}}/api/estudiantes
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Lucía",
+    "apellidos": "Mora Bruno",
+    "correo": "incorrecto",
+    "identificacion": "bru-{{run_id}}",
+    "fecha_nacimiento": "2999-01-01"
+  }
+}
+
+tests {
+  test("HTTP 422", function () { expect(res.getStatus()).to.equal(422); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Consultar materias
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("Catálogo", function () { expect(res.getBody().data.length).to.be.at.least(3); });
+}

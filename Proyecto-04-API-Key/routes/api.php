@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 // Rutas públicas (no requieren API Key)
 Route::get('/status', fn () => response()->json(['status' => 'online', 'auth' => 'X-API-Key']));
-Route::post('/login', [ApiClientController::class, 'issueKey']);
+// La emisión de claves se realiza por consola: php artisan api-client:create "Nombre".
 
 // Rutas protegidas mediante el middleware propio ValidateApiKey (encabezado X-API-Key)
 Route::middleware(ValidateApiKey::class)->group(function () {

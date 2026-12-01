@@ -1,0 +1,145 @@
+01 - Cliente con secreto incorrecto (401 Unauthorized) - 262 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+02 - ROPC deshabilitado (400 Bad Request) - 44 ms
+Tests
+   ✓ HTTP 400
+   ✓ Sin datos protegidos
+03 - Obtener token Biblioteca (200 OK) - 238 ms
+Tests
+   ✓ HTTP 200
+   ✓ Vigencia una hora
+04 - Obtener token scope limitado (200 OK) - 232 ms
+Tests
+   ✓ HTTP 200
+05 - Identidad sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+06 - Lista estudiantes sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+07 - Detalle estudiante sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+08 - Registrar estudiante sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+09 - Materias sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+10 - Matrículas sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+11 - Logout sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+12 - Credencial inválida (401 Unauthorized) - 43 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+13 - Identidad autenticada sin secretos (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ No expone secretos
+14 - Listar estudiantes (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Datos académicos
+15 - Detalle con materias relacionadas (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Relación estudiante materias
+16 - Estudiante inexistente (404 Not Found) - 43 ms
+Tests
+   ✓ HTTP 404
+   ✓ Sin datos protegidos
+17 - Registrar estudiante válido (201 Created) - 43 ms
+Tests
+   ✓ HTTP 201
+18 - Consultar estudiante recién creado (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Persistencia
+19 - Rechazar estudiante duplicado (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+   ✓ Unicidad
+20 - Campos obligatorios (422 Unprocessable Entity) - 45 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+21 - Datos inválidos (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+22 - JSON mal formado (400 Bad Request) - 44 ms
+Tests
+   ✓ HTTP 400
+   ✓ Sin datos protegidos
+23 - Consultar materias (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ Catálogo
+24 - Consultar matrículas (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ Matrículas
+25 - Scope insuficiente devuelve 403 (403 Forbidden) - 44 ms
+Tests
+   ✓ HTTP 403
+   ✓ Sin datos protegidos
+26 - Scope correcto devuelve 200 (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+27 - Scope insuficiente no permite escribir (403 Forbidden) - 49 ms
+Tests
+   ✓ HTTP 403
+   ✓ Sin datos protegidos
+28 - OAuth firmado pero expirado (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+29 - Revocar access token (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+30 - OAuth revocado rechazado (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+31 - Otro token continúa activo (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+32 - Revocar token limitado (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+99 - HTTPS obligatorio (403 Forbidden) - 6 ms
+Tests
+   ✓ HTTP 403 por transporte sin TLS
+   ✓ Exige HTTPS
+
+📊 Execution Summary
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 33 (33 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │     61/61      │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │      5080      │
+└───────────────┴────────────────┘
+Wrote html results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Passport.html
+Wrote json results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Passport.json
+Wrote junit results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/Passport.xml

@@ -1,0 +1,20 @@
+meta {
+  name: Matrículas sin credenciales
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/api/matriculas
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

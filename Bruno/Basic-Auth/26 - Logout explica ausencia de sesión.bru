@@ -1,0 +1,24 @@
+meta {
+  name: Logout explica ausencia de sesión
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{base_url}}/api/logout
+  body: none
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{email}}
+  password: {{password}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

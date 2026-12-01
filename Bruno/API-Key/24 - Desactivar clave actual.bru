@@ -1,0 +1,20 @@
+meta {
+  name: Desactivar clave actual
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{base_url}}/api/logout
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  X-API-Key: {{api_key}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

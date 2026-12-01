@@ -1,0 +1,21 @@
+meta {
+  name: Clave desactivada rechazada
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{base_url}}/api/materias
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  X-API-Key: {{api_key}}
+}
+
+tests {
+  test("HTTP 401", function () { expect(res.getStatus()).to.equal(401); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

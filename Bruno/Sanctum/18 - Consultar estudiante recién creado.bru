@@ -1,0 +1,21 @@
+meta {
+  name: Consultar estudiante recién creado
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{base_url}}/api/estudiantes/{{created_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("Persistencia", function () { expect(res.getBody().data.apellidos).to.equal("Mora Bruno"); });
+}

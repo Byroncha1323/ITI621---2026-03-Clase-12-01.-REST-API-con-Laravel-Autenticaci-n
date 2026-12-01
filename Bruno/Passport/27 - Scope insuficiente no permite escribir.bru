@@ -1,0 +1,26 @@
+meta {
+  name: Scope insuficiente no permite escribir
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/api/estudiantes
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{limited_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 403", function () { expect(res.getStatus()).to.equal(403); });
+  test("Sin datos protegidos", function () { expect(res.getBody()).not.to.have.property("data"); });
+}

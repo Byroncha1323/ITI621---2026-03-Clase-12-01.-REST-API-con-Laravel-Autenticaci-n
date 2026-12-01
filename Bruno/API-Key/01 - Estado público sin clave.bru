@@ -1,0 +1,23 @@
+meta {
+  name: Estado público sin clave
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/status
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  bru.setVar("run_id", Date.now().toString());
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+}

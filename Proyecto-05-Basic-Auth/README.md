@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Proyecto 05: HTTP Basic
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación independiente de gestión académica del taller ITI-621. Nombre lógico: `api-academica-basic`. Las carpetas conservan los nombres del trabajo original.
 
-## About Laravel
+## Instalación y ejecución
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+La preparación recomendada desde la raíz del repositorio es:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+python3 scripts/setup.py
+python3 scripts/serve.py
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+El primer comando prepara las cinco aplicaciones sin borrar datos y genera los entornos privados de Bruno. El segundo mantiene los servidores HTTPS activos. Esta aplicación queda disponible en `https://localhost:8445`.
 
-## Contributing
+Para preparar solo esta aplicación manualmente, desde su carpeta:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install --no-interaction
+cp .env.example .env
+php artisan key:generate --no-interaction
+```
 
-## Code of Conduct
+Defina una contraseña ficticia local de al menos 12 caracteres en `DEMO_USER_PASSWORD` dentro de `.env`, cree `database/database.sqlite` y ejecute `php artisan migrate --seed --no-interaction`. Configure además las credenciales del mecanismo descritas abajo. Sirva `public/` mediante HTTPS o utilice el servidor TLS incluido. No se necesitan npm ni Vite para consumir esta API.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Rutas y datos
 
-## Security Vulnerabilities
+| Método | Ruta | Acceso |
+| --- | --- | --- |
+| GET | `/api/me` | Protegido |
+| GET | `/api/estudiantes` | Protegido |
+| GET | `/api/estudiantes/{id}` | Protegido |
+| POST | `/api/estudiantes` | Protegido |
+| GET | `/api/materias` | Protegido |
+| GET | `/api/matriculas` | Protegido |
+| POST | `/api/logout` | Protegido |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+El seeder crea dos usuarios ficticios, tres estudiantes, tres materias y tres matrículas. Usuario de prueba: `ana.morales@institucion.edu.cr`; la contraseña se toma exclusivamente del `.env` local. Las relaciones Estudiante–Matrícula–Materia están implementadas; el detalle de estudiante incluye materias y el listado de matrículas incluye sus relaciones.
 
-## License
+Registro de estudiante:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```json
+{
+  "nombre": "Lucía",
+  "apellidos": "Mora",
+  "correo": "lucia@example.test",
+  "identificacion": "LAB-001",
+  "fecha_nacimiento": "2001-04-15"
+}
+```
+
+Todos los campos son obligatorios. Se comprueban límites, formato de correo, unicidad de correo e identificación y fecha de nacimiento anterior a hoy. Creación: 201; consulta: 200; validación: 422; estudiante inexistente: 404; credencial ausente o inválida: 401. La API produce JSON y rechaza JSON mal formado con 400. HTTP sin TLS devuelve 403. Las respuestas no exponen contraseñas ni claves privadas.
+
+## HTTP Basic implementado
+
+El middleware propio `HttpBasicAuthenticate` protege todas las rutas académicas, `/api/me`, `/api/login` y `/api/logout`. Lee `Authorization: Basic <Base64(email:password)>`, exige el esquema Basic, decodifica Base64 en modo estricto, separa por el primer `:` y compara la contraseña con `Hash::check` sobre el usuario registrado. No mantiene sesión ni cookie.
+
+En Bruno seleccione autenticación Basic e indique las variables `email` y `password` del entorno Local. La biblioteca construye el encabezado. `/api/login` es solamente un equivalente que valida las mismas credenciales y devuelve la identidad; no emite token. `/api/me` devuelve el usuario sin `password` ni `remember_token`.
+
+Las credenciales ausentes, mal formadas o incorrectas reciben JSON con estado 401 y el desafío:
+
+```http
+WWW-Authenticate: Basic realm="API Academica", charset="UTF-8"
+```
+
+## Ciclo de vida y limitaciones
+
+La contraseña se envía en cada solicitud y se guarda con hashing de Laravel. Base64 es una representación reversible, no cifrado; HTTPS protege el transporte. El middleware común rechaza HTTP con 403 y el laboratorio expone un servidor TLS local. No coloque credenciales en la URL ni registre `Authorization`.
+
+`POST /api/logout` informa que no existe sesión de servidor. Dejar de enviar las credenciales termina su uso en el cliente, pero esas credenciales continúan siendo válidas. Para invalidarlas, cambie la contraseña del usuario mediante un proceso administrativo apropiado. Las pruebas de Laravel comprueban que la contraseña anterior deja de funcionar tras cambiarla. La colección de Bruno comprueba también que logout no simula una revocación inexistente.
+
+Este mecanismo es sencillo para servicios controlados, pero expone repetidamente una contraseña de larga duración y no ofrece scopes, expiración ni revocación independiente por dispositivo. Para integraciones extensas conviene un mecanismo con credenciales de alcance y duración limitados. Referencia: [RFC 7617, HTTP Basic](https://www.rfc-editor.org/rfc/rfc7617).
+
+## Pruebas y evidencias
+
+Desde esta carpeta, `php artisan test --compact` ejecuta las pruebas con SQLite en memoria. Desde la raíz, `npm run test:bruno` ejecuta las cinco colecciones sobre los servidores reales. Abra `Bruno/Basic-Auth` en Bruno o su extensión de VS Code y seleccione **Local** para ejecutar este proyecto. Consulte [la guía compartida](../Bruno/README.md).
+
+Los resultados están en [Comparacion/Evidencias](../Comparacion/Evidencias/README.md). Los archivos `Local.bru`, `.env`, bases SQLite, dependencias y claves no forman parte de la entrega. `composer.lock` fija las versiones verificadas.

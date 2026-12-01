@@ -1,0 +1,123 @@
+01 - Estado público sin clave (200 OK) - 55 ms
+Tests
+   ✓ HTTP 200
+02 - No permite emitir claves públicamente (404 Not Found) - 46 ms
+Tests
+   ✓ HTTP 404
+   ✓ Sin datos protegidos
+03 - Identidad sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+04 - Lista estudiantes sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+05 - Detalle estudiante sin credenciales (401 Unauthorized) - 46 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+06 - Registrar estudiante sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+07 - Materias sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+08 - Matrículas sin credenciales (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+09 - Logout sin credenciales (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+10 - Credencial inválida (401 Unauthorized) - 45 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+11 - Identidad autenticada sin secretos (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ No expone secretos
+12 - Listar estudiantes (200 OK) - 45 ms
+Tests
+   ✓ HTTP 200
+   ✓ Datos académicos
+13 - Detalle con materias relacionadas (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Relación estudiante materias
+14 - Estudiante inexistente (404 Not Found) - 44 ms
+Tests
+   ✓ HTTP 404
+   ✓ Sin datos protegidos
+15 - Registrar estudiante válido (201 Created) - 44 ms
+Tests
+   ✓ HTTP 201
+16 - Consultar estudiante recién creado (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Persistencia
+17 - Rechazar estudiante duplicado (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+   ✓ Unicidad
+18 - Campos obligatorios (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+19 - Datos inválidos (422 Unprocessable Entity) - 44 ms
+Tests
+   ✓ HTTP 422
+   ✓ Sin datos protegidos
+20 - JSON mal formado (400 Bad Request) - 44 ms
+Tests
+   ✓ HTTP 400
+   ✓ Sin datos protegidos
+21 - Consultar materias (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+   ✓ Catálogo
+22 - Consultar matrículas (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ Matrículas
+23 - Clave de otra aplicación (200 OK) - 43 ms
+Tests
+   ✓ HTTP 200
+   ✓ Identidad de otra aplicación
+24 - Desactivar clave actual (200 OK) - 44 ms
+Tests
+   ✓ HTTP 200
+25 - Clave desactivada rechazada (401 Unauthorized) - 44 ms
+Tests
+   ✓ HTTP 401
+   ✓ Sin datos protegidos
+26 - Segunda aplicación continúa activa (200 OK) - 45 ms
+Tests
+   ✓ HTTP 200
+99 - HTTPS obligatorio (403 Forbidden) - 6 ms
+Tests
+   ✓ HTTP 403 por transporte sin TLS
+   ✓ Exige HTTPS
+
+📊 Execution Summary
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 27 (27 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │     51/51      │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │      3607      │
+└───────────────┴────────────────┘
+Wrote html results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/API-Key.html
+Wrote json results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/API-Key.json
+Wrote junit results to /home/feno/ITI621---2026-03-Clase-12-01.-REST-API-con-Laravel-Autenticaci-n/Comparacion/Evidencias/Bruno/API-Key.xml

@@ -18,7 +18,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // La contraseña de laboratorio se lee de variable de entorno (con valor ficticio local por defecto)
-        $demoPassword = env('DEMO_USER_PASSWORD') ?: 'DemoLab2026!';
+        $demoPassword = env('DEMO_USER_PASSWORD');
+        if (! is_string($demoPassword) || strlen($demoPassword) < 12) {
+            throw new \RuntimeException('Configure DEMO_USER_PASSWORD con al menos 12 caracteres antes de ejecutar el seeder.');
+        }
 
         User::updateOrCreate(
             ['email' => 'ana.morales@institucion.edu.cr'],

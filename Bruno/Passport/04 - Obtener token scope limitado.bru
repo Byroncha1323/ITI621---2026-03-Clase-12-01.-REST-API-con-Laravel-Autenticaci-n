@@ -1,0 +1,31 @@
+meta {
+  name: Obtener token scope limitado
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/oauth/token
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "grant_type": "client_credentials",
+    "client_id": "{{client_id}}",
+    "client_secret": "{{client_secret}}",
+    "scope": "materias:read"
+  }
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+
+  if (res.getStatus() === 200) { bru.setVar("limited_token", res.getBody().access_token); }
+}

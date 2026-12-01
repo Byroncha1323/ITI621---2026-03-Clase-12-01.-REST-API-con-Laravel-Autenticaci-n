@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="Estado público sin clave" file="01 - Estado público sin clave.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T05:44:07.488" hostname="feno" time="0.345">
+    <testcase name="HTTP 200" status="pass" classname="01 - Estado público sin clave" time="0.345"/>
+  </testsuite>
+  <testsuite name="No permite emitir claves públicamente" file="02 - No permite emitir claves públicamente.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.134">
+    <testcase name="HTTP 404" status="pass" classname="02 - No permite emitir claves públicamente" time="0.067"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="02 - No permite emitir claves públicamente" time="0.067"/>
+  </testsuite>
+  <testsuite name="Identidad sin credenciales" file="03 - Identidad sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.133">
+    <testcase name="HTTP 401" status="pass" classname="03 - Identidad sin credenciales" time="0.066"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="03 - Identidad sin credenciales" time="0.066"/>
+  </testsuite>
+  <testsuite name="Lista estudiantes sin credenciales" file="04 - Lista estudiantes sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.133">
+    <testcase name="HTTP 401" status="pass" classname="04 - Lista estudiantes sin credenciales" time="0.067"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="04 - Lista estudiantes sin credenciales" time="0.067"/>
+  </testsuite>
+  <testsuite name="Detalle estudiante sin credenciales" file="05 - Detalle estudiante sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.134">
+    <testcase name="HTTP 401" status="pass" classname="05 - Detalle estudiante sin credenciales" time="0.067"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="05 - Detalle estudiante sin credenciales" time="0.067"/>
+  </testsuite>
+  <testsuite name="Registrar estudiante sin credenciales" file="06 - Registrar estudiante sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.134">
+    <testcase name="HTTP 401" status="pass" classname="06 - Registrar estudiante sin credenciales" time="0.067"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="06 - Registrar estudiante sin credenciales" time="0.067"/>
+  </testsuite>
+  <testsuite name="Materias sin credenciales" file="07 - Materias sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.123">
+    <testcase name="HTTP 401" status="pass" classname="07 - Materias sin credenciales" time="0.061"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="07 - Materias sin credenciales" time="0.061"/>
+  </testsuite>
+  <testsuite name="Matrículas sin credenciales" file="08 - Matrículas sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.130">
+    <testcase name="HTTP 401" status="pass" classname="08 - Matrículas sin credenciales" time="0.065"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="08 - Matrículas sin credenciales" time="0.065"/>
+  </testsuite>
+  <testsuite name="Logout sin credenciales" file="09 - Logout sin credenciales.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.129">
+    <testcase name="HTTP 401" status="pass" classname="09 - Logout sin credenciales" time="0.065"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="09 - Logout sin credenciales" time="0.065"/>
+  </testsuite>
+  <testsuite name="Credencial inválida" file="10 - Credencial inválida.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.130">
+    <testcase name="HTTP 401" status="pass" classname="10 - Credencial inválida" time="0.065"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="10 - Credencial inválida" time="0.065"/>
+  </testsuite>
+  <testsuite name="Identidad autenticada sin secretos" file="11 - Identidad autenticada sin secretos.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.121">
+    <testcase name="HTTP 200" status="pass" classname="11 - Identidad autenticada sin secretos" time="0.061"/>
+    <testcase name="No expone secretos" status="pass" classname="11 - Identidad autenticada sin secretos" time="0.061"/>
+  </testsuite>
+  <testsuite name="Listar estudiantes" file="12 - Listar estudiantes.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.123">
+    <testcase name="HTTP 200" status="pass" classname="12 - Listar estudiantes" time="0.061"/>
+    <testcase name="Datos académicos" status="pass" classname="12 - Listar estudiantes" time="0.061"/>
+  </testsuite>
+  <testsuite name="Detalle con materias relacionadas" file="13 - Detalle con materias relacionadas.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.128">
+    <testcase name="HTTP 200" status="pass" classname="13 - Detalle con materias relacionadas" time="0.064"/>
+    <testcase name="Relación estudiante materias" status="pass" classname="13 - Detalle con materias relacionadas" time="0.064"/>
+  </testsuite>
+  <testsuite name="Estudiante inexistente" file="14 - Estudiante inexistente.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.124">
+    <testcase name="HTTP 404" status="pass" classname="14 - Estudiante inexistente" time="0.062"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="14 - Estudiante inexistente" time="0.062"/>
+  </testsuite>
+  <testsuite name="Registrar estudiante válido" file="15 - Registrar estudiante válido.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.122">
+    <testcase name="HTTP 201" status="pass" classname="15 - Registrar estudiante válido" time="0.122"/>
+  </testsuite>
+  <testsuite name="Consultar estudiante recién creado" file="16 - Consultar estudiante recién creado.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.122">
+    <testcase name="HTTP 200" status="pass" classname="16 - Consultar estudiante recién creado" time="0.061"/>
+    <testcase name="Persistencia" status="pass" classname="16 - Consultar estudiante recién creado" time="0.061"/>
+  </testsuite>
+  <testsuite name="Rechazar estudiante duplicado" file="17 - Rechazar estudiante duplicado.bru" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.131">
+    <testcase name="HTTP 422" status="pass" classname="17 - Rechazar estudiante duplicado" time="0.044"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="17 - Rechazar estudiante duplicado" time="0.044"/>
+    <testcase name="Unicidad" status="pass" classname="17 - Rechazar estudiante duplicado" time="0.044"/>
+  </testsuite>
+  <testsuite name="Campos obligatorios" file="18 - Campos obligatorios.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.130">
+    <testcase name="HTTP 422" status="pass" classname="18 - Campos obligatorios" time="0.065"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="18 - Campos obligatorios" time="0.065"/>
+  </testsuite>
+  <testsuite name="Datos inválidos" file="19 - Datos inválidos.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.125">
+    <testcase name="HTTP 422" status="pass" classname="19 - Datos inválidos" time="0.062"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="19 - Datos inválidos" time="0.062"/>
+  </testsuite>
+  <testsuite name="JSON mal formado" file="20 - JSON mal formado.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.126">
+    <testcase name="HTTP 400" status="pass" classname="20 - JSON mal formado" time="0.063"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="20 - JSON mal formado" time="0.063"/>
+  </testsuite>
+  <testsuite name="Consultar materias" file="21 - Consultar materias.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.122">
+    <testcase name="HTTP 200" status="pass" classname="21 - Consultar materias" time="0.061"/>
+    <testcase name="Catálogo" status="pass" classname="21 - Consultar materias" time="0.061"/>
+  </testsuite>
+  <testsuite name="Consultar matrículas" file="22 - Consultar matrículas.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.121">
+    <testcase name="HTTP 200" status="pass" classname="22 - Consultar matrículas" time="0.060"/>
+    <testcase name="Matrículas" status="pass" classname="22 - Consultar matrículas" time="0.060"/>
+  </testsuite>
+  <testsuite name="Clave de otra aplicación" file="23 - Clave de otra aplicación.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.121">
+    <testcase name="HTTP 200" status="pass" classname="23 - Clave de otra aplicación" time="0.061"/>
+    <testcase name="Identidad de otra aplicación" status="pass" classname="23 - Clave de otra aplicación" time="0.061"/>
+  </testsuite>
+  <testsuite name="Desactivar clave actual" file="24 - Desactivar clave actual.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.121">
+    <testcase name="HTTP 200" status="pass" classname="24 - Desactivar clave actual" time="0.121"/>
+  </testsuite>
+  <testsuite name="Clave desactivada rechazada" file="25 - Clave desactivada rechazada.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.131">
+    <testcase name="HTTP 401" status="pass" classname="25 - Clave desactivada rechazada" time="0.066"/>
+    <testcase name="Sin datos protegidos" status="pass" classname="25 - Clave desactivada rechazada" time="0.066"/>
+  </testsuite>
+  <testsuite name="Segunda aplicación continúa activa" file="26 - Segunda aplicación continúa activa.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.127">
+    <testcase name="HTTP 200" status="pass" classname="26 - Segunda aplicación continúa activa" time="0.127"/>
+  </testsuite>
+  <testsuite name="HTTPS obligatorio sin enviar credenciales" file="99 - HTTPS obligatorio.bru" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-01T05:44:07.489" hostname="feno" time="0.086">
+    <testcase name="HTTP 403 por transporte sin TLS" status="pass" classname="99 - HTTPS obligatorio" time="0.043"/>
+    <testcase name="Exige HTTPS" status="pass" classname="99 - HTTPS obligatorio" time="0.043"/>
+  </testsuite>
+</testsuites>

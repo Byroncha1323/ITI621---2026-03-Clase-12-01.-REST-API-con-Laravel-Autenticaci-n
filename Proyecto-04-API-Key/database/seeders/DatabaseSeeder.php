@@ -18,7 +18,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // La contraseña de laboratorio se lee de variable de entorno (con valor ficticio local por defecto)
-        $demoPassword = env('DEMO_USER_PASSWORD') ?: 'DemoLab2026!';
+        $demoPassword = env('DEMO_USER_PASSWORD');
+        if (! is_string($demoPassword) || strlen($demoPassword) < 12) {
+            throw new \RuntimeException('Configure DEMO_USER_PASSWORD con al menos 12 caracteres antes de ejecutar el seeder.');
+        }
 
         User::updateOrCreate(
             ['email' => 'ana.morales@institucion.edu.cr'],
@@ -94,25 +97,5 @@ class DatabaseSeeder extends Seeder
             ['fecha_matricula' => '2026-09-07']
         );
 
-        $demoKey1 = env('DEMO_API_KEY_1') ?: 'ak_demo_portal_becas_2026_utn_segura_01';
-        $demoKey2 = env('DEMO_API_KEY_2') ?: 'ak_demo_app_externa_2026_utn_segura_02';
-
-        \App\Models\ApiClient::updateOrCreate(
-            ['nombre' => 'Portal Externo de Becas'],
-            [
-                'key_prefix' => substr($demoKey1, 0, 10) . '...',
-                'key_hash' => hash('sha256', $demoKey1),
-                'estado' => 'activa',
-            ]
-        );
-
-        \App\Models\ApiClient::updateOrCreate(
-            ['nombre' => 'Sistema Financiero Institucional'],
-            [
-                'key_prefix' => substr($demoKey2, 0, 10) . '...',
-                'key_hash' => hash('sha256', $demoKey2),
-                'estado' => 'activa',
-            ]
-        );
     }
 }

@@ -17,6 +17,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Passport::tokensExpireIn(now()->addMinutes(60));
+
         Passport::tokensCan([
             'estudiantes:read' => 'Consultar listado y detalle de estudiantes',
             'estudiantes:create' => 'Registrar nuevos estudiantes',

@@ -1,0 +1,21 @@
+meta {
+  name: Consultar matrículas
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{base_url}}/api/matriculas
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("HTTP 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("Matrículas", function () { expect(res.getBody().data.length).to.be.at.least(3); });
+}

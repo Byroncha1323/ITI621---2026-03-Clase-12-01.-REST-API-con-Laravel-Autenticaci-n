@@ -1,0 +1,40 @@
+{
+  "fecha_utc": "2026-12-01T05:44:36.208Z",
+  "postman": [
+    {
+      "project": "Sanctum",
+      "requests": 29,
+      "assertions": 52,
+      "assertions_passed": 52,
+      "failures": 0
+    },
+    {
+      "project": "JWT",
+      "requests": 34,
+      "assertions": 63,
+      "assertions_passed": 63,
+      "failures": 0
+    },
+    {
+      "project": "Passport",
+      "requests": 33,
+      "assertions": 60,
+      "assertions_passed": 60,
+      "failures": 0
+    },
+    {
+      "project": "API-Key",
+      "requests": 27,
+      "assertions": 50,
+      "assertions_passed": 50,
+      "failures": 0
+    },
+    {
+      "project": "Basic-Auth",
+      "requests": 29,
+      "assertions": 58,
+      "assertions_passed": 58,
+      "failures": 0
+    }
+  ]
+}
