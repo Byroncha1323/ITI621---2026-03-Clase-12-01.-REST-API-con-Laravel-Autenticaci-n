@@ -6,17 +6,15 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\HasApiTokens;
 
 /**
- * Plantilla base del Modelo User (Proyecto Laravel Passport OAuth 2.0).
- *
- * PENDIENTE EN COMMIT DE SEBASTIÁN BENAVIDES:
- * Incorporar el trait Laravel\Passport\HasApiTokens según la Diapositiva 19.
+ * Modelo User configurado con Laravel Passport (OAuth 2.0).
  */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
         'name',
