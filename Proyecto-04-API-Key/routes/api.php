@@ -1,13 +1,23 @@
 <?php
 
+use App\Http\Controllers\Api\ApiClientController;
 use App\Http\Controllers\Api\EstudianteController;
 use App\Http\Controllers\Api\MateriaController;
 use App\Http\Controllers\Api\MatriculaController;
+use App\Http\Middleware\ValidateApiKey;
 use Illuminate\Support\Facades\Route;
 
-// Plantilla base de rutas académicas (Pendiente proteger con Middleware API Key en commit de Fabricio Vega)
-Route::get('/estudiantes', [EstudianteController::class, 'index']);
-Route::get('/estudiantes/{id}', [EstudianteController::class, 'show']);
-Route::post('/estudiantes', [EstudianteController::class, 'store']);
-Route::get('/materias', [MateriaController::class, 'index']);
-Route::get('/matriculas', [MatriculaController::class, 'index']);
+// Rutas públicas (no requieren API Key)
+Route::get('/status', fn () => response()->json(['status' => 'online', 'auth' => 'X-API-Key']));
+Route::post('/login', [ApiClientController::class, 'issueKey']);
+
+// Rutas protegidas mediante el middleware propio ValidateApiKey (encabezado X-API-Key)
+Route::middleware(ValidateApiKey::class)->group(function () {
+    Route::get('/me', [ApiClientController::class, 'me']);
+    Route::post('/logout', [ApiClientController::class, 'deactivateCurrent']);
+    Route::get('/materias', [MateriaController::class, 'index']);
+    Route::get('/estudiantes', [EstudianteController::class, 'index']);
+    Route::get('/estudiantes/{id}', [EstudianteController::class, 'show']);
+    Route::post('/estudiantes', [EstudianteController::class, 'store']);
+    Route::get('/matriculas', [MatriculaController::class, 'index']);
+});
