@@ -42,7 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        // PENDIENTE (Fabricio Vega): Configurar el guard 'api' con driver 'jwt' (Diapositiva 43)
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
     ],
 
     /*
